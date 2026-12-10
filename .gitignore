@@ -5,3 +5,8 @@ result-*
 __pycache__/
 node_modules/
 site/dist/
+# Build output, at any level.
+target*/
+*.o
+*.rlib
+*.rmeta

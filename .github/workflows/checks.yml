@@ -1,0 +1,22 @@
+# No build output or very large file is tracked (scripts/check_tracked_files.py), with the
+# checks' own tests.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tracked-files:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The scripts' own tests
+        run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
+      - name: No build output or very large file is tracked
+        run: python3 -B scripts/check_tracked_files.py
